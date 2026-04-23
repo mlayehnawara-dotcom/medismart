@@ -1,0 +1,613 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  headheight=1cm,
+  headsep=0.6cm,
+  footskip=1cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+\setlist[itemize]{leftmargin=1.2cm,label=--}
+\setlist[enumerate]{leftmargin=1.2cm}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  textfont=it,
+  labelsep=space
+}
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  pdftitle={Rapport PFA MediSmart},
+  pdfauthor={Nour Mlayeh et Farah Boudagga}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\Large}
+  {\chaptertitlename\ \thechapter}
+  {0.5em}
+  {\raggedright}
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection}
+  {0.8em}
+  {}
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}
+  {\thesubsection}
+  {0.8em}
+  {}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\normalsize}
+  {\thesubsubsection}
+  {0.8em}
+  {}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Rapport PFA MediSmart}
+\fancyhead[R]{N. Mlayeh et F. Boudagga}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5pt}}
+\newcommand{\diagramplaceholder}[2]{
+  \begin{figure}[H]
+    \centering
+    \fbox{
+      \begin{minipage}[c][#2][c]{0.88\textwidth}
+        \centering
+        \vspace*{\fill}
+        \textbf{[INSERER DIAGRAMME ICI]}\\[0.2cm]
+        \textit{#1}
+        \vspace*{\fill}
+      \end{minipage}
+    }
+    \caption{#1}
+  \end{figure}
+}
+
+\newcommand{\screenplaceholder}[2]{
+  \begin{figure}[H]
+    \centering
+    \fbox{
+      \begin{minipage}[c][#2][c]{0.88\textwidth}
+        \centering
+        \vspace*{\fill}
+        \textbf{[CAPTURE ECRAN APPLICATION ICI]}\\[0.2cm]
+        \textit{#1}
+        \vspace*{\fill}
+      \end{minipage}
+    }
+    \caption{#1}
+  \end{figure}
+}
+
+\newcommand{\plantumlprompt}[1]{
+  \noindent
+  \fbox{
+    \begin{minipage}{0.96\textwidth}
+      \textbf{PlantUML Prompt :}\\
+      #1
+    \end{minipage}
+  }
+  \par\vspace{0.35cm}
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\small Republique Tunisienne\par}
+  {\small Ministere de l'Enseignement Superieur et de la Recherche Scientifique\par}
+  \vspace{0.5cm}
+  {\small Institut Superieur des Etudes Technologiques\par}
+  \vspace{1.4cm}
+  {\Large\bfseries Rapport Final de Projet de Fin d'Annee\par}
+  \vspace{0.5cm}
+  {\large\bfseries Conception et realisation de la plateforme MediSmart\par}
+  \vspace{0.5cm}
+  {\normalsize Systeme web intelligent de gestion hospitaliere et d'aide a la decision\par}
+  \vspace{1cm}
+  \HRule\\[0.4cm]
+  {\large\bfseries Annee Universitaire 2025--2026\par}
+  \HRule
+  \vspace{1.5cm}
+
+  \begin{tabular}{>{\bfseries}p{4cm}p{9cm}}
+    Etudiantes : & Nour Mlayeh\\
+                 & Farah Boudagga\\[0.2cm]
+    Encadrant : & Prof. Hedi Nsibi\\[0.2cm]
+    Specialite : & Developpement des systemes d'information\\[0.2cm]
+    Organisme d'accueil : & Projet academique integre\\
+  \end{tabular}
+
+  \vfill
+  {\small Document academique redige en noir et blanc, conforme a une structure de suivi agile par sprints.}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Nous adressons nos sinceres remerciements a notre encadrant pour son accompagnement methodologique, ses conseils techniques et son suivi tout au long de ce projet. Nous remercions egalement l'ensemble des enseignants et du cadre pedagogique ayant contribue a notre formation, ainsi que toutes les personnes ayant soutenu la realisation de la plateforme \textbf{MediSmart}.
+
+Ce projet nous a permis de consolider nos competences en analyse, en conception UML, en developpement full stack et en conduite de projet agile. Nous exprimons enfin notre gratitude envers nos familles et nos proches pour leur soutien moral et leur confiance.
+
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{Table des figures}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{Table des tableaux}
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+
+\chapter*{Introduction generale}
+\addcontentsline{toc}{chapter}{Introduction generale}
+La transformation numerique du secteur hospitalier constitue aujourd'hui un enjeu majeur pour l'amelioration de la qualite de service, la reduction des delais de prise en charge et la fiabilisation des decisions cliniques. Dans ce contexte, le projet \textbf{MediSmart} a ete concu comme une plateforme web intelligente permettant de centraliser la gestion des patients, d'automatiser certaines alertes medicales et de faciliter le suivi therapeutique.
+
+Le travail realise s'inscrit dans une demarche de developpement logiciel professionnelle, basee sur une architecture separee \textit{frontend/backend}, une gestion des roles, une securisation des acces et une organisation agile par sprints. L'application repose sur un frontend \textbf{React + Vite} et un backend \textbf{Spring Boot}, avec des services dedies a l'authentification, a la gestion des patients, aux prescriptions, aux prises medicamenteuses, aux alertes et aux statistiques.
+
+Le present rapport expose le contexte general du projet, l'analyse des besoins, la methodologie retenue, puis decrit en detail les sprints de realisation. Chaque sprint presente les objectifs, les taches effectuees, les diagrammes UML associes, les interfaces produites et les resultats obtenus. Le document se termine par une synthese des releases, une conclusion generale, une bibliographie et des annexes.
+
+\chapter{Contexte general et methodologie adoptee}
+
+\section{Introduction}
+Les etablissements de sante manipulent quotidiennement un volume important de donnees cliniques et administratives. Les processus de priorisation, de suivi therapeutique et d'emission d'alertes sont souvent sensibles au facteur temps et a la disponibilite de l'information. Une solution informatisee permet de mieux structurer ces processus, de tracer les actions et de reduire les risques lies a la dispersion des donnees.
+
+Le projet \textbf{MediSmart} vise a proposer une plateforme web hospitaliere focalisee sur quatre axes fonctionnels :
+\begin{itemize}
+  \item l'authentification et la gestion des droits d'acces par role ;
+  \item la gestion des patients et de leur priorisation ;
+  \item le suivi des prescriptions et des prises medicamenteuses ;
+  \item la generation d'alertes et d'indicateurs d'aide a la decision.
+\end{itemize}
+
+\section{Contexte du projet}
+MediSmart est une application full stack composee :
+\begin{itemize}
+  \item d'un backend \textbf{Spring Boot} exposant des API REST telles que \texttt{/api/auth}, \texttt{/api/patients}, \texttt{/api/prescriptions}, \texttt{/api/prises}, \texttt{/api/alertes}, \texttt{/api/admin} et \texttt{/api/analytics} ;
+  \item d'un frontend \textbf{React} integrant la navigation, les tableaux de bord, la consultation des patients, la gestion des prescriptions, les alertes et les espaces d'administration ;
+  \item d'une base de donnees \textbf{H2} par defaut, avec possibilite d'utilisation d'un profil \textbf{PostgreSQL}.
+\end{itemize}
+
+\section{Problematique}
+La problematique principale du projet peut etre formulee comme suit : \textit{comment concevoir une plateforme web hospitaliere permettant d'ameliorer la priorisation des patients, de renforcer la tracabilite du suivi therapeutique et de fournir une aide a la decision temps reel, tout en garantissant la securite des acces et une ergonomie adaptee aux differents acteurs ?}
+
+\section{Solution proposee}
+La solution retenue consiste a concevoir une plateforme web modulaire, securisee et evolutive. Elle repose sur une architecture moderne separant clairement la couche presentation, la logique metier et la persistence des donnees. Cette approche permet d'ameliorer la maintainabilite, la robustesse et la facilite d'evolution de la plateforme.
+
+\section{Objectifs du projet}
+\subsection{Objectif general}
+Concevoir et realiser une plateforme web professionnelle permettant de numeriser une partie du circuit hospitalier autour des patients, des prescriptions, des alertes et du pilotage operationnel.
+
+\subsection{Objectifs specifiques}
+\begin{itemize}
+  \item Mettre en place une architecture logicielle claire et maintenable.
+  \item Developper un systeme d'authentification securise et base sur les roles.
+  \item Permettre la gestion complete des patients et des donnees de suivi.
+  \item Integrer un module de prescriptions et de prises medicamenteuses.
+  \item Proposer des alertes intelligentes et des indicateurs de pilotage.
+  \item Organiser le projet selon une methodologie agile par sprints.
+\end{itemize}
+
+\section{Etude de l'existant}
+\subsection{Besoins fonctionnels}
+Les principaux besoins fonctionnels identifies sont les suivants :
+\begin{itemize}
+  \item Authentifier les utilisateurs selon leur role.
+  \item Enregistrer, consulter, modifier et suivre les patients.
+  \item Mettre a jour les constantes vitales et recalculer la priorite.
+  \item Gerer les prescriptions et le calendrier therapeutique.
+  \item Enregistrer les prises medicamenteuses et mesurer l'adherence.
+  \item Generer et acquitter des alertes.
+  \item Consulter des tableaux de bord analytiques.
+  \item Administrer les comptes utilisateurs.
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+Les besoins non fonctionnels retenus sont :
+\begin{itemize}
+  \item securite des acces et confidentialite des donnees ;
+  \item performance correcte sur les operations courantes ;
+  \item simplicite d'utilisation pour des profils metier differents ;
+  \item maintenabilite du code et separation claire des responsabilites ;
+  \item tracabilite des actions critiques ;
+  \item evolutivite vers de nouveaux modules.
+\end{itemize}
+
+\section{Critique de l'existant}
+\begin{longtable}{|p{4.2cm}|p{9.2cm}|}
+\hline
+\textbf{Acteur} & \textbf{Responsabilites principales} \\
+\hline
+Medecin & Consultation de la file priorisee, suivi patient, prescriptions, analyse des alertes. \\
+\hline
+Infirmier(e) & Enregistrement patient, saisie des constantes, suivi des prises et execution operationnelle. \\
+\hline
+Administrateur & Supervision des utilisateurs, consultation des indicateurs, gestion des comptes. \\
+\hline
+Super administrateur & Parametrage avance, securite, supervision globale et extension de l'application. \\
+\hline
+\end{longtable}
+
+\section{Choix de la methode Agile}
+La methodologie adoptee est la methode \textbf{Agile Scrum}. Ce choix permet :
+\begin{itemize}
+  \item de decomposer le projet en increments fonctionnels ;
+  \item de prioriser les besoins selon leur valeur ;
+  \item de valider progressivement les resultats ;
+  \item de faciliter les ajustements pendant le developpement.
+\end{itemize}
+
+\section{Scrum}
+Le projet a ete structure autour de quatre sprints principaux :
+\begin{itemize}
+  \item \textbf{Sprint 0} : cadrage, architecture, environnement et backlog initial ;
+  \item \textbf{Sprint 1} : authentification, gestion des roles et base du dashboard ;
+  \item \textbf{Sprint 2} : gestion des patients, priorisation et detail patient ;
+  \item \textbf{Sprint 3} : prescriptions, alertes, adherence, analytics et administration.
+\end{itemize}
+
+\section{Roles, artefacts et evenements}
+\begin{longtable}{|p{4.2cm}|p{9.2cm}|}
+\hline
+\textbf{Technologie} & \textbf{Role dans le projet} \\
+\hline
+React 18 + Vite & Developpement de l'interface utilisateur web. \\
+\hline
+Spring Boot & Exposition des services metier et des API REST. \\
+\hline
+Spring Security + JWT & Authentification et controle d'acces. \\
+\hline
+H2 / PostgreSQL & Stockage des donnees applicatives. \\
+\hline
+Tailwind CSS & Mise en forme des interfaces. \\
+\hline
+Recharts & Visualisation des indicateurs et statistiques. \\
+\hline
+PlantUML & Production des diagrammes UML. \\
+\hline
+\end{longtable}
+
+\chapter{Analyse, specification des besoins et architecture}
+
+\section{Introduction}
+Le Sprint 0 a pour objectif de preparer l'environnement de travail, definir l'architecture du systeme, identifier les modules prioritaires et etablir le backlog initial. Ce sprint constitue la base organisationnelle et technique des iterations suivantes.
+
+\section{Identification des acteurs}
+\begin{itemize}
+  \item Analyse du besoin et decomposition en epics et user stories.
+  \item Choix de l'architecture frontend/backend.
+  \item Mise en place de l'arborescence des projets \texttt{medismart} et \texttt{medismart-core}.
+  \item Configuration initiale des dependances et de l'environnement d'execution.
+  \item Definition des acteurs, des roles et des flux principaux.
+  \item Preparation des outils de documentation et de modelisation UML.
+\end{itemize}
+
+\section{Besoins fonctionnels}
+\subsection{Diagramme de cas d'utilisation}
+\diagramplaceholder{Vue globale des acteurs et des cas d'utilisation du systeme MediSmart.}{6cm}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour la plateforme MediSmart avec les acteurs Medecin, Infirmier, Administrateur et Super Administrateur. Inclure les cas d'utilisation suivants : se connecter, consulter dashboard, gerer patients, saisir constantes vitales, gerer prescriptions, enregistrer prises medicamenteuses, consulter alertes, acquitter alerte, consulter statistiques, gerer utilisateurs et configurer systeme.}
+
+\subsection{Diagramme de classes initial}
+\diagramplaceholder{Vue conceptuelle initiale des principales entites du domaine.}{6cm}
+\plantumlprompt{Creer un diagramme de classes pour MediSmart contenant les classes Utilisateur, Patient, Prescription, PriseMedicament, Alerte et TableauDeBord. Indiquer les attributs essentiels, les associations principales et les cardinalites entre Patient, Prescription, PriseMedicament et Alerte.}
+
+\subsection{Diagramme de sequence de demarrage}
+\diagramplaceholder{Sequence de demarrage du projet et d'initialisation des composants.}{6cm}
+\plantumlprompt{Creer un diagramme de sequence montrant l'initialisation de la plateforme MediSmart entre Utilisateur, Interface Web, API Spring Boot, Service d'authentification et Base de donnees lors du chargement initial de l'application et de la verification de session.}
+
+\section{Besoins non fonctionnels}
+\screenplaceholder{Structure de base du projet et ecran de lancement de l'application.}{5.5cm}
+\screenplaceholder{Interface initiale du projet apres configuration du frontend et du backend.}{5.5cm}
+
+\section{Backlog produit global}
+Au terme du Sprint 0, l'equipe dispose d'un cadre de travail stable, d'une vision fonctionnelle partagee, d'une architecture coherente et d'un backlog priorise. Cette phase a permis de reduire les risques lies a l'integration future des modules.
+
+\section{Decoupage en six sprints}
+Le projet est organise en six sprints incrementaux afin de livrer progressivement les modules prioritaires et de valider la valeur fonctionnelle a chaque iteration.
+
+\section{UML globaux}
+Cette partie regroupe les diagrammes UML globaux (cas d'utilisation, classes, sequences) qui decrivent la vision transverse de la solution.
+
+\section{Architecture logique}
+L'architecture logique est basee sur une separation claire entre interface utilisateur, services metier, gestion des donnees et securite.
+
+\section{Architecture physique}
+L'architecture physique decrit le deploiement des composants applicatifs (frontend, backend, base de donnees) et leurs interactions.
+
+\section{Architecture fonctionnelle}
+L'architecture fonctionnelle structure l'application par modules metier afin de faciliter l'evolution et la maintenance.
+
+\section{Technologies retenues et justification des choix}
+Les technologies selectionnees sont justifiees par leur maturite, leur ecosysteme, leur performance et leur adequation avec les besoins du projet.
+
+\section{Validation fonctionnelle des modules principaux}
+La validation fonctionnelle est realisee module par module afin de verifier la conformite des fonctionnalites implementees par rapport au backlog.
+
+\chapter{Realisation du projet par sprints}
+
+\section{Introduction}
+Ce sprint vise a mettre en place les fondations applicatives visibles par l'utilisateur : authentification, securisation des acces, navigation, gestion des roles et premier tableau de bord de supervision.
+
+\section{Sprint 1 - Fondation technique et authentification}
+\begin{itemize}
+  \item Conception du module d'authentification.
+  \item Mise en place de \textbf{Spring Security} et du mecanisme JWT.
+  \item Creation des comptes par role et des regles d'acces.
+  \item Realisation de la page de connexion et du routage protege.
+  \item Integration d'un dashboard initial avec indicateurs synthetiques.
+  \item Structuration des composants communs d'interface.
+\end{itemize}
+
+\section{Diagrammes UML}
+\subsection{Diagramme de cas d'utilisation}
+\diagramplaceholder{Cas d'utilisation du module d'authentification et d'acces par role.}{6cm}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour le sprint Authentification de MediSmart avec les acteurs Medecin, Infirmier, Administrateur et Super Administrateur. Inclure : se connecter, se deconnecter, acceder au dashboard, acceder aux pages selon role et consulter profil utilisateur.}
+
+\subsection{Diagramme de classes}
+\diagramplaceholder{Classes du module de securite et d'authentification.}{6cm}
+\plantumlprompt{Creer un diagramme de classes pour le module de securite de MediSmart avec les classes AuthController, JwtFilter, JwtUtil, SecurityConfig, Utilisateur, Role et UserRepository. Ajouter les relations entre controleurs, services de securite et entite Utilisateur.}
+
+\subsection{Diagramme de sequence}
+\diagramplaceholder{Sequence d'authentification d'un utilisateur via JWT.}{6cm}
+\plantumlprompt{Creer un diagramme de sequence pour l'authentification dans MediSmart entre Utilisateur, Interface Login React, AuthController, AuthenticationManager, JwtUtil et Base de donnees. Montrer la saisie des identifiants, la verification, la generation du token JWT et le retour des informations utilisateur.}
+
+\section{Interfaces}
+\screenplaceholder{Page de connexion avec selection de role et formulaire d'authentification.}{5.5cm}
+\screenplaceholder{Tableau de bord principal apres connexion selon le role utilisateur.}{5.5cm}
+
+\section{Resultats}
+Le Sprint 1 a permis d'obtenir une premiere version exploitable de l'application. Les utilisateurs peuvent s'authentifier, acceder aux interfaces en fonction de leur role et consulter un tableau de bord initial. Cette iteration valide la couche de securite et l'ossature du frontend.
+
+\chapter{Sprint 2 - Catalogue et consultation des lecons}
+
+\section{Objectifs du sprint}
+Le Sprint 2 a pour finalite d'implementer le coeur metier de la plateforme : gestion des patients, saisie des informations cliniques, consultation des fiches detaillees et priorisation intelligente selon des criteres medicaux.
+
+\section{Taches realisees}
+\begin{itemize}
+  \item Creation des API de gestion des patients.
+  \item Ajout des formulaires d'enregistrement d'un nouveau patient.
+  \item Mise en place de la consultation de la liste et du detail patient.
+  \item Ajout de la saisie des constantes vitales.
+  \item Integration de la priorisation et du calcul du score clinique.
+  \item Gestion de la file priorisee avec niveau de gravite.
+\end{itemize}
+
+\section{Diagrammes UML}
+\subsection{Diagramme de cas d'utilisation}
+\diagramplaceholder{Cas d'utilisation du module de gestion des patients et de priorisation.}{6cm}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour le sprint Gestion des patients de MediSmart avec les acteurs Medecin et Infirmier. Inclure : enregistrer patient, consulter file priorisee, rechercher patient, consulter fiche patient, mettre a jour constantes vitales, recalculer score de priorite et surclasser priorite manuellement.}
+
+\subsection{Diagramme de classes}
+\diagramplaceholder{Classes liees aux patients, au scoring et au suivi clinique.}{6cm}
+\plantumlprompt{Creer un diagramme de classes pour le sprint Gestion des patients de MediSmart avec les classes Patient, PatientController, PatientService, PatientRepository, ScoreCalculator, VitalSigns et PriorityLevel. Montrer les attributs cliniques du patient, les operations de mise a jour des constantes et les dependances du calcul de score.}
+
+\subsection{Diagramme de sequence}
+\diagramplaceholder{Sequence de creation d'un patient puis mise a jour de ses constantes.}{6cm}
+\plantumlprompt{Creer un diagramme de sequence pour MediSmart montrant l'enregistrement d'un patient puis la mise a jour de ses constantes entre Infirmier, Interface React, PatientController, PatientService, ScoreCalculator et Base de donnees. Montrer egalement le recalcul automatique de la priorite.}
+
+\section{Interfaces}
+\screenplaceholder{Ecran de creation d'un nouveau patient.}{5.5cm}
+\screenplaceholder{File priorisee des patients avec score de priorite.}{5.5cm}
+\screenplaceholder{Fiche detaillee d'un patient avec constantes, alertes et informations cliniques.}{5.5cm}
+
+\section{Resultats}
+Le Sprint 2 marque la mise en oeuvre du coeur fonctionnel de MediSmart. La plateforme permet desormais de gerer le cycle principal de suivi patient, depuis son admission jusqu'a la consultation detaillee de son etat clinique, avec une priorisation automatisee exploitable par le personnel medical.
+
+\chapter{Sprint 3 - Pratique de code}
+
+\section{Objectifs du sprint}
+Ce sprint a pour objectif d'enrichir la plateforme avec les modules avances : prescriptions, prises medicamenteuses, adherence therapeutique, alertes cliniques, tableaux de bord analytiques et administration des utilisateurs.
+
+\section{Taches realisees}
+\begin{itemize}
+  \item Implementation du module de prescriptions medicales.
+  \item Mise en place des prises medicamenteuses et du calcul d'adherence.
+  \item Developpement du moteur d'alertes cliniques et d'acquittement.
+  \item Ajout d'un calendrier therapeutique et d'un suivi des traitements.
+  \item Ajout de tableaux de bord analytiques et d'indicateurs KPI.
+  \item Creation des fonctionnalites d'administration des utilisateurs.
+\end{itemize}
+
+\section{Diagrammes UML}
+\subsection{Diagramme de cas d'utilisation}
+\diagramplaceholder{Cas d'utilisation des modules therapeutiques, d'alertes et d'administration.}{6cm}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour le sprint avance de MediSmart avec les acteurs Medecin, Infirmier, Administrateur et Super Administrateur. Inclure : creer prescription, desactiver prescription, enregistrer prise medicamenteuse, consulter adherence, consulter alertes, acquitter alerte, consulter analytics, exporter rapport, gerer utilisateurs et consulter journal d'audit.}
+
+\subsection{Diagramme de classes}
+\diagramplaceholder{Classes du suivi therapeutique, des alertes et de l'analytics.}{6cm}
+\plantumlprompt{Creer un diagramme de classes pour MediSmart contenant Prescription, PriseMedicament, Alerte, AdherenceService, DecisionEngineService, PrescriptionController, MedicationController, AlerteController, AnalyticsController et AdminController. Indiquer les associations avec Patient et Utilisateur.}
+
+\subsection{Diagramme de sequence}
+\diagramplaceholder{Sequence de prescription, suivi des prises et generation d'alerte.}{6cm}
+\plantumlprompt{Creer un diagramme de sequence pour MediSmart montrant le processus suivant : le Medecin cree une prescription, l'Infirmier enregistre une prise medicamenteuse, le systeme calcule l'adherence, DecisionEngineService detecte une anomalie puis une alerte est enregistree et affichee dans l'interface.}
+
+\section{Interfaces}
+\screenplaceholder{Interface de gestion des prescriptions.}{5.5cm}
+\screenplaceholder{Calendrier therapeutique et suivi des prises medicamenteuses.}{5.5cm}
+\screenplaceholder{Page des alertes cliniques avec priorisation et acquittement.}{5.5cm}
+\screenplaceholder{Dashboard analytique et espace d'administration des utilisateurs.}{5.5cm}
+
+\section{Resultats}
+Le Sprint 3 a permis de transformer la plateforme en une solution plus complete et plus proche d'un contexte d'exploitation reel. Les dimensions therapeutiques, decisionnelles et administratives renforcent la valeur ajoutee du projet et sa pertinence academique.
+
+\chapter{Sprint 4 - Exercices et progression}
+
+\section{Perimetre de la release}
+La premiere release correspond a la premiere version stabilisee permettant une demonstration complete des fonctionnalites essentielles :
+\begin{itemize}
+  \item authentification et controle d'acces ;
+  \item tableau de bord initial ;
+  \item gestion des patients ;
+  \item priorisation et consultation detaillee.
+\end{itemize}
+
+\section{Valeur livree}
+Cette release fournit un parcours utilisateur coherent pour les operations de base. Elle permet de demonstrer la viabilite technique du systeme, la qualite de l'architecture et la bonne integration entre frontend et backend.
+
+\section{Limites observees}
+\begin{itemize}
+  \item couverture fonctionnelle encore concentree sur le parcours patient ;
+  \item besoin d'enrichir le suivi therapeutique ;
+  \item besoin d'ajouter une couche analytique et d'administration plus avancee.
+\end{itemize}
+
+\screenplaceholder{Illustration globale de la Release 1 en situation de demonstration.}{5.5cm}
+
+\chapter{Sprint 5 - Dashboard et classement}
+
+\section{Perimetre de la release}
+La deuxieme release integre les modules avances et consolide le projet :
+\begin{itemize}
+  \item prescriptions et prises medicamenteuses ;
+  \item adherence therapeutique ;
+  \item alertes intelligentes ;
+  \item analytics et gestion des utilisateurs.
+\end{itemize}
+
+\section{Valeur livree}
+Cette release positionne MediSmart comme une plateforme hospitaliere integree. Elle apporte davantage de profondeur metier, de supervision decisionnelle et de capacite d'evolution.
+
+\section{Ameliorations apportees}
+\begin{itemize}
+  \item extension du domaine fonctionnel ;
+  \item meilleure visibilite sur les indicateurs de suivi ;
+  \item meilleure tracabilite des actions critiques ;
+  \item meilleure adequation avec des besoins de pilotage reel.
+\end{itemize}
+
+\screenplaceholder{Illustration globale de la Release 2 avec modules avances.}{5.5cm}
+
+\chapter{Sprint 6 - Profil, administration et communication}
+\section{Objectifs du sprint}
+Ce sprint final consolide les fonctions transverses du produit : profil utilisateur, administration avancee et communication.
+
+\section{Resultats}
+Les modules implementes dans ce sprint completent la solution et preparant une mise en production plus robuste.
+
+\chapter*{Conclusion generale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion generale et perspectives}
+La realisation de la plateforme \textbf{MediSmart} a permis de concretiser un projet de developpement logiciel complet, alliant analyse, modelisation, implementation et validation progressive. Le choix d'une demarche agile a facilite la structuration du travail, la maitrise des priorites et la livraison d'increments fonctionnels successifs.
+
+Sur le plan technique, le projet a permis de mettre en pratique une architecture moderne separee entre frontend React et backend Spring Boot, d'integrer des principes de securite applicative, de manipuler des API REST et de formaliser les interactions metier par des diagrammes UML. Sur le plan fonctionnel, MediSmart repond a des besoins concrets de gestion des patients, de suivi therapeutique, de generation d'alertes et de supervision.
+
+Comme perspectives, il serait pertinent d'ajouter une integration avec des objets medicaux connectes, un systeme de notifications temps reel, des tests automatises plus etendus, ainsi qu'une interconnexion avec des systemes hospitaliers existants. Le projet constitue ainsi une base solide pour une evolution future vers une solution plus industrialisee.
+
+\chapter*{Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\begin{thebibliography}{9}
+
+\bibitem{springboot}
+Craig Walls,
+\textit{Spring Boot in Action},
+Manning Publications, 2016.
+
+\bibitem{react}
+Alex Banks et Eve Porcello,
+\textit{Learning React},
+O'Reilly Media, 2020.
+
+\bibitem{uml}
+Grady Booch, James Rumbaugh et Ivar Jacobson,
+\textit{The Unified Modeling Language User Guide},
+Addison-Wesley, 2005.
+
+\bibitem{scrum}
+Ken Schwaber et Jeff Sutherland,
+\textit{The Scrum Guide},
+guide de reference du cadre Scrum.
+
+\bibitem{plantuml}
+PlantUML,
+\textit{PlantUML Language Reference Guide},
+documentation officielle, consultee pour la formalisation des diagrammes UML.
+
+\bibitem{mews}
+Subbe C. P. et al.,
+\textit{Validation of a Modified Early Warning Score in medical admissions},
+Quarterly Journal of Medicine.
+
+\end{thebibliography}
+
+\appendix
+
+\chapter{Annexes}
+
+\section{Backlog synthese du projet}
+\begin{longtable}{|p{2.5cm}|p{4cm}|p{6.5cm}|}
+\hline
+\textbf{Sprint} & \textbf{Epic} & \textbf{Exemples de user stories} \\
+\hline
+Sprint 0 & Cadrage et architecture & En tant qu'equipe projet, nous voulons definir l'architecture et organiser le backlog afin de demarrer le developpement dans un cadre maitrise. \\
+\hline
+Sprint 1 & Acces et navigation & En tant qu'utilisateur, je veux me connecter selon mon role afin d'acceder uniquement aux ecrans autorises. \\
+\hline
+Sprint 2 & Parcours patient & En tant qu'infirmier, je veux creer un patient et saisir ses constantes afin de permettre sa priorisation. \\
+\hline
+Sprint 3 & Suivi therapeutique et supervision & En tant que medecin ou administrateur, je veux suivre les prescriptions, alertes et indicateurs afin de prendre des decisions plus rapides. \\
+\hline
+\end{longtable}
+
+\section{Liste consolidee des prompts PlantUML}
+\subsection{Sprint 0}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour la plateforme MediSmart avec les acteurs Medecin, Infirmier, Administrateur et Super Administrateur. Inclure les cas d'utilisation suivants : se connecter, consulter dashboard, gerer patients, saisir constantes vitales, gerer prescriptions, enregistrer prises medicamenteuses, consulter alertes, acquitter alerte, consulter statistiques, gerer utilisateurs et configurer systeme.}
+\plantumlprompt{Creer un diagramme de classes pour MediSmart contenant les classes Utilisateur, Patient, Prescription, PriseMedicament, Alerte et TableauDeBord. Indiquer les attributs essentiels, les associations principales et les cardinalites entre Patient, Prescription, PriseMedicament et Alerte.}
+\plantumlprompt{Creer un diagramme de sequence montrant l'initialisation de la plateforme MediSmart entre Utilisateur, Interface Web, API Spring Boot, Service d'authentification et Base de donnees lors du chargement initial de l'application et de la verification de session.}
+
+\subsection{Sprint 1}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour le sprint Authentification de MediSmart avec les acteurs Medecin, Infirmier, Administrateur et Super Administrateur. Inclure : se connecter, se deconnecter, acceder au dashboard, acceder aux pages selon role et consulter profil utilisateur.}
+\plantumlprompt{Creer un diagramme de classes pour le module de securite de MediSmart avec les classes AuthController, JwtFilter, JwtUtil, SecurityConfig, Utilisateur, Role et UserRepository. Ajouter les relations entre controleurs, services de securite et entite Utilisateur.}
+\plantumlprompt{Creer un diagramme de sequence pour l'authentification dans MediSmart entre Utilisateur, Interface Login React, AuthController, AuthenticationManager, JwtUtil et Base de donnees. Montrer la saisie des identifiants, la verification, la generation du token JWT et le retour des informations utilisateur.}
+
+\subsection{Sprint 2}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour le sprint Gestion des patients de MediSmart avec les acteurs Medecin et Infirmier. Inclure : enregistrer patient, consulter file priorisee, rechercher patient, consulter fiche patient, mettre a jour constantes vitales, recalculer score de priorite et surclasser priorite manuellement.}
+\plantumlprompt{Creer un diagramme de classes pour le sprint Gestion des patients de MediSmart avec les classes Patient, PatientController, PatientService, PatientRepository, ScoreCalculator, VitalSigns et PriorityLevel. Montrer les attributs cliniques du patient, les operations de mise a jour des constantes et les dependances du calcul de score.}
+\plantumlprompt{Creer un diagramme de sequence pour MediSmart montrant l'enregistrement d'un patient puis la mise a jour de ses constantes entre Infirmier, Interface React, PatientController, PatientService, ScoreCalculator et Base de donnees. Montrer egalement le recalcul automatique de la priorite.}
+
+\subsection{Sprint 3}
+\plantumlprompt{Creer un diagramme de cas d'utilisation pour le sprint avance de MediSmart avec les acteurs Medecin, Infirmier, Administrateur et Super Administrateur. Inclure : creer prescription, desactiver prescription, enregistrer prise medicamenteuse, consulter adherence, consulter alertes, acquitter alerte, consulter analytics, exporter rapport, gerer utilisateurs et consulter journal d'audit.}
+\plantumlprompt{Creer un diagramme de classes pour MediSmart contenant Prescription, PriseMedicament, Alerte, AdherenceService, DecisionEngineService, PrescriptionController, MedicationController, AlerteController, AnalyticsController et AdminController. Indiquer les associations avec Patient et Utilisateur.}
+\plantumlprompt{Creer un diagramme de sequence pour MediSmart montrant le processus suivant : le Medecin cree une prescription, l'Infirmier enregistre une prise medicamenteuse, le systeme calcule l'adherence, DecisionEngineService detecte une anomalie puis une alerte est enregistree et affichee dans l'interface.}
+
+\section{Consignes d'insertion des preuves visuelles}
+Pour finaliser le rapport, il convient d'inserer :
+\begin{itemize}
+  \item les captures d'ecran definitives de chaque module dans les encadres reserves ;
+  \item les diagrammes UML generes a partir des prompts PlantUML fournis ;
+  \item les eventuels exports PDF ou tableaux complementaires dans cette partie annexe.
+\end{itemize}
+
+\end{document}
